@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RFM FLUX Player By DVO</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #0b0b0c;
+            color: #ffffff;
+            margin: 0;
+            padding: 10px;
+            text-align: center;
+        }
+        h1 { font-size: 24px; color: #e2001a; margin: 15px 0 5px 0; font-weight: 900; }
+        .subtitle { font-size: 12px; color: #8e8e93; margin-bottom: 20px; font-weight: bold; letter-spacing: 1px; }
+        
+        .container {
+            max-width: 300px;
+            margin: 0 auto;
+            /* Permet de défiler la liste sans être gêné par le lecteur en bas */
+            padding-bottom: 120px; 
+        }
+
+        /* Style des boutons RFM */
+        .btn {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 8px 0;
+            padding: 14px;
+            background-color: #1c1c1e;
+            border: 1px solid #2c2c2e;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            text-align: left;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.2s;
+        }
+        
+        /* Couleur Flash RFM quand on clique */
+        .btn:active {
+            background-color: #e2001a;
+            color: #ffffff;
+            border-color: #e2001a;
+        }
+
+        /* Barre de lecture fixe en bas */
+        .player-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #1c1c1e;
+            border-top: 1px solid #2c2c2e;
+            padding: 10px 0 20px 0; /* Padding ajusté pour un meilleur rendu iOS */
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.8);
+            z-index: 100;
+        }
+        #current-track {
+            font-size: 13px;
+            color: #e2001a;
+            margin: 0 0 8px 0;
+            font-weight: bold;
+            padding: 0 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        audio { width: 90%; max-width: 280px; outline: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>RFM FLUX DIGITAL</h1>
+        <div class="subtitle">Version 1.1 by DVO 2021</div>
+
+        <button class="btn" onclick="playRadio('https://stream.rfm.fr/rfm.mp3', 'RFM En Direct')">🔴 RFM En Direct</button>
+        
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr4.aac', 'RFM 80\'s')">📼 RFM 80's</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr16.aac', 'RFM 70\'s')">☮️ RFM 70's</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr14.aac', 'RFM Party 80-90')">🪩 RFM Party 80-90</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr5.aac', 'RFM Party 90')">💿 RFM Party 90</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr2.aac', 'RFM Night Fever')">🕺 RFM Night Fever</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr29.aac', 'RFM Disco')">✨ RFM Disco</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr27.aac', 'RFM Funk')">🎸 RFM Funk</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr11.aac', 'RFM 100% Français')">🇫🇷 RFM 100% Français</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr10.aac', 'RFM Pop Rock')">🎸 RFM Pop Rock</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr7.aac', 'Le Top 50 RFM')">🏆 Le Top 50 RFM</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr9.aac', 'RFM Love Songs')">❤️ RFM Love Songs</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr19.aac', 'RFM Cinéma')">🍿 RFM Cinéma</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr17.aac', 'RFM California')">🌴 RFM California</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr6.aac', 'RFM Lounge')">🍸 RFM Lounge</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr8.aac', 'RFM Summer Party')">☀️ RFM Summer Party</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr28.aac', 'RFM Run & Fit')">🏃‍♂️ RFM Run & Fit</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr26.aac', 'RFM On The Road')">🚗 RFM On The Road</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr20.aac', 'RFM Hits 2000')">🎧 RFM Hits 2000</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr21.aac', 'RFM Hits 2010')">📱 RFM Hits 2010</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr12.aac', 'RFM 100% New Wave')">🎹 RFM 100% New Wave</button>
+        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr3.aac', 'La Radio Couleur')">🌈 La Radio Couleur</button>
+
+    </div>
+
+    <div class="player-bar">
+        <p id="current-track">Choisissez une webradio RFM</p>
+        <audio id="audio-player" controls preload="none"></audio>
+    </div>
+
+    <script>
+        function playRadio(url, name) {
+            var player = document.getElementById('audio-player');
+            var status = document.getElementById('current-track');
+            
+            // Met à jour le texte
+            status.innerHTML = "⏳ Connexion : " + name + "...";
+            
+            // Charge la nouvelle source AAC
+            player.src = url;
+            player.load();
+            
+            // Lance la lecture
+            var playPromise = player.play();
+            
+            // Gestion des erreurs (très important pour Safari iOS)
+            if (playPromise !== undefined) {
+                playPromise.then(function() {
+                    status.innerHTML = "🎶 " + name;
+                }).catch(function(error) {
+                    // Sur les vieux iOS, l'autoplay peut être bloqué la première fois.
+                    status.innerHTML = "▶️ Cliquez sur PLAY ci-dessous : " + name;
+                });
+            }
+        }
+    </script>
+
+</body>
+</html>
