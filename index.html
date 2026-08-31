@@ -4,420 +4,576 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>WebRadio 4S</title>
+<title>WebRadio DAB</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
 body {
   font-family: -apple-system, Helvetica, Arial, sans-serif;
-  background: #111;
+  background: #0d0d0d;
   color: #eee;
-  padding-bottom: 160px;
-  -webkit-text-size-adjust: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
+
+/* Header */
 header {
-  background: #1a1a1a;
-  padding: 12px 14px;
-  border-bottom: 1px solid #333;
-  position: sticky;
-  top: 0;
-  z-index: 20;
-}
-.logo { font-size: 18px; font-weight: bold; color: #ff2d55; }
-.status-bar {
+  background: #161616;
+  padding: 10px 14px;
+  border-bottom: 1px solid #2a2a2a;
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 6px;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+header h1 { font-size: 17px; font-weight: 600; letter-spacing: 0.3px; }
+.status-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 12px;
-  color: #aaa;
+  color: #999;
 }
 .dot {
-  width: 10px; height: 10px;
+  width: 9px; height: 9px;
   border-radius: 50%;
-  background: #555;
+  background: #444;
 }
-.dot.ok { background: #30d158; box-shadow: 0 0 6px #30d158; }
-.dot.warn { background: #ff9f0a; }
-.dot.err { background: #ff453a; }
+.dot.ok { background: #2ecc71; box-shadow: 0 0 6px #2ecc71; }
+.dot.warn { background: #f39c12; }
+.dot.err { background: #e74c3c; }
 
+/* Tabs principaux */
 .tabs {
   display: flex;
-  background: #1a1a1a;
-  border-bottom: 1px solid #333;
-  position: sticky;
-  top: 58px;
-  z-index: 19;
+  background: #161616;
+  border-bottom: 1px solid #2a2a2a;
+  flex-shrink: 0;
 }
 .tab {
   flex: 1;
   text-align: center;
-  padding: 12px 4px;
+  padding: 11px 4px;
   font-size: 13px;
-  font-weight: 600;
-  color: #888;
+  color: #777;
   border-bottom: 3px solid transparent;
+  cursor: pointer;
 }
 .tab.active {
-  color: #ff2d55;
-  border-bottom-color: #ff2d55;
-}
-
-.section { display: none; padding: 10px; }
-.section.active { display: block; }
-
-.group-title {
-  font-size: 13px;
-  font-weight: bold;
-  color: #ff2d55;
-  margin: 14px 0 8px;
-  padding-left: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.btn {
-  display: block;
-  width: 100%;
-  background: #222;
-  border: 1px solid #333;
   color: #fff;
-  padding: 13px 12px;
-  margin: 6px 0;
-  border-radius: 10px;
-  font-size: 15px;
-  text-align: left;
-  -webkit-tap-highlight-color: transparent;
-}
-.btn:active { background: #ff2d55; }
-.btn.fav { border-color: #ff2d55; }
-.btn .live {
-  display: inline-block;
-  background: #ff2d55;
-  color: #fff;
-  font-size: 10px;
-  font-weight: bold;
-  padding: 2px 5px;
-  border-radius: 4px;
-  margin-right: 6px;
-}
-.star {
-  float: right;
-  font-size: 18px;
-  color: #555;
-  padding: 0 4px;
-}
-.star.on { color: #ffd60a; }
-
-/* Player fixe */
-.player {
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  background: #1a1a1a;
-  border-top: 1px solid #333;
-  padding: 10px 12px 18px;
-  z-index: 50;
-}
-.now {
-  font-size: 13px;
-  color: #ff2d55;
+  border-bottom-color: #e67e22;
   font-weight: 600;
+}
+
+/* Zone scroll */
+.main {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 130px;
+}
+
+/* Sous-menus marques (webradios) */
+.brand-bar {
+  display: none;
+  background: #1a1a1a;
+  border-bottom: 1px solid #2a2a2a;
+  overflow-x: auto;
   white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  flex-shrink: 0;
+}
+.brand-bar.show { display: block; }
+.brand-btn {
+  display: inline-block;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #888;
+  border-bottom: 2px solid transparent;
+}
+.brand-btn.active {
+  color: #e67e22;
+  border-bottom-color: #e67e22;
+  font-weight: 600;
+}
+
+/* Groupes / stations */
+.group-title {
+  padding: 12px 14px 6px;
+  font-size: 12px;
+  color: #e67e22;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 600;
+}
+.station {
+  display: flex;
+  align-items: center;
+  padding: 13px 14px;
+  border-bottom: 1px solid #1f1f1f;
+  background: #141414;
+  min-height: 48px;
+}
+.station:active { background: #222; }
+.station.playing { background: #1e2a1a; border-left: 3px solid #2ecc71; }
+.station .name {
+  flex: 1;
+  font-size: 15px;
+  padding-right: 8px;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-bottom: 8px;
-  text-align: center;
+  white-space: nowrap;
 }
-.ctrl-row {
+.station .fav {
+  width: 40px; height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  margin-bottom: 8px;
-}
-.play-btn {
-  width: 54px; height: 54px;
-  border-radius: 50%;
-  background: #ff2d55;
-  border: none;
-  color: #fff;
   font-size: 22px;
-  line-height: 54px;
-  text-align: center;
+  color: #444;
+  flex-shrink: 0;
 }
-.vol-row {
+.station .fav.on { color: #f1c40f; }
+
+/* Lecteur bas */
+.player {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #161616;
+  border-top: 1px solid #2a2a2a;
+  padding: 10px 14px 14px;
+  z-index: 50;
+}
+.now-playing {
+  font-size: 13px;
+  color: #bbb;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 18px;
+}
+.controls {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  color: #aaa;
+  gap: 12px;
 }
-.vol-row input[type=range] {
+.play-btn {
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  background: #e67e22;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.play-btn:active { opacity: 0.75; }
+.vol-wrap {
   flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vol-wrap input[type="range"] {
+  flex: 1;
+  height: 5px;
   -webkit-appearance: none;
-  height: 6px;
   background: #333;
   border-radius: 3px;
+  outline: none;
 }
-.vol-row input[type=range]::-webkit-slider-thumb {
+.vol-wrap input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 18px; height: 18px;
-  background: #ff2d55;
+  width: 20px; height: 20px;
+  background: #e67e22;
   border-radius: 50%;
 }
+.vol-pct {
+  font-size: 12px;
+  color: #888;
+  width: 34px;
+  text-align: right;
+}
+
+/* Chargement / erreur */
+.msg {
+  padding: 30px 20px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}
+.msg.error { color: #e74c3c; }
+
 audio { display: none; }
-.empty { text-align: center; color: #666; padding: 40px 20px; font-size: 14px; }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">WebRadio 4S</div>
-  <div class="status-bar">
-    <div class="dot" id="statusDot"></div>
-    <span id="statusText">Prêt</span>
+  <h1>WebRadio DAB</h1>
+  <div class="status-box">
+    <div class="dot" id="dot"></div>
+    <span id="statusText">Chargement…</span>
   </div>
 </header>
 
-<div class="tabs">
-  <div class="tab active" onclick="showTab('all', this)">Toutes</div>
-  <div class="tab" onclick="showTab('fav', this)">Favoris ★</div>
+<div class="tabs" id="mainTabs">
+  <div class="tab active" data-view="nationales">Nationales</div>
+  <div class="tab" data-view="webradios">Webradios</div>
+  <div class="tab" data-view="favoris">Favoris</div>
 </div>
 
-<div id="tab-all" class="section active"></div>
-<div id="tab-fav" class="section">
-  <div id="favList"></div>
-  <div class="empty" id="favEmpty">Aucun favori.<br>Appuie sur ★ pour en ajouter.</div>
-</div>
+<div class="brand-bar" id="brandBar"></div>
+
+<div class="main" id="list"></div>
 
 <div class="player">
-  <div class="now" id="nowPlaying">Choisis une radio</div>
-  <div class="ctrl-row">
-    <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
-  </div>
-  <div class="vol-row">
-    <span>Vol</span>
-    <input type="range" id="vol" min="0" max="1" step="0.05" value="0.8" oninput="setVol(this.value)">
-    <span id="volVal">80%</span>
+  <div class="now-playing" id="nowPlaying">Aucune station</div>
+  <div class="controls">
+    <button class="play-btn" id="playBtn" type="button">▶</button>
+    <div class="vol-wrap">
+      <input type="range" id="vol" min="0" max="100" value="80">
+      <span class="vol-pct" id="volPct">80%</span>
+    </div>
   </div>
 </div>
 
-<audio id="player" preload="none"></audio>
+<audio id="audio" preload="none"></audio>
 
 <script>
-// ========== FLUX (AAC / MP3) ==========
-var stations = [
-  // ===== RFM =====
-  {g:"RFM", n:"RFM Direct", u:"https://stream.rfm.fr/rfm.mp3", live:1},
-  {g:"RFM", n:"RFM 80's", u:"https://stream.rfm.fr/rfm-wr4.aac"},
-  {g:"RFM", n:"RFM 70's", u:"https://stream.rfm.fr/rfm-wr16.aac"},
-  {g:"RFM", n:"RFM Party 80-90", u:"https://stream.rfm.fr/rfm-wr14.aac"},
-  {g:"RFM", n:"RFM Party 90", u:"https://stream.rfm.fr/rfm-wr5.aac"},
-  {g:"RFM", n:"RFM Night Fever", u:"https://stream.rfm.fr/rfm-wr2.aac"},
-  {g:"RFM", n:"RFM Disco", u:"https://stream.rfm.fr/rfm-wr29.aac"},
-  {g:"RFM", n:"RFM Funk", u:"https://stream.rfm.fr/rfm-wr27.aac"},
-  {g:"RFM", n:"RFM 100% Français", u:"https://stream.rfm.fr/rfm-wr11.aac"},
-  {g:"RFM", n:"RFM Love Songs", u:"https://stream.rfm.fr/rfm-wr9.aac"},
-  {g:"RFM", n:"RFM Lounge", u:"https://stream.rfm.fr/rfm-wr6.aac"},
-  {g:"RFM", n:"RFM Hits 2000", u:"https://stream.rfm.fr/rfm-wr20.aac"},
-  {g:"RFM", n:"RFM Hits 2010", u:"https://stream.rfm.fr/rfm-wr21.aac"},
-  {g:"RFM", n:"RFM New Wave", u:"https://stream.rfm.fr/rfm-wr12.aac"},
+(function () {
+  var audio = document.getElementById('audio');
+  var listEl = document.getElementById('list');
+  var brandBar = document.getElementById('brandBar');
+  var nowEl = document.getElementById('nowPlaying');
+  var playBtn = document.getElementById('playBtn');
+  var vol = document.getElementById('vol');
+  var volPct = document.getElementById('volPct');
+  var dot = document.getElementById('dot');
+  var statusText = document.getElementById('statusText');
 
-  // ===== NOSTALGIE =====
-  {g:"Nostalgie", n:"Nostalgie Direct", u:"https://streaming.nrjaudio.fm/oug7girb92oc", live:1},
-  {g:"Nostalgie", n:"Nostalgie 80", u:"https://streaming.nrjaudio.fm/ou8ovpgk7oiu?origine=fluxradios&aw_0_1st.station=Nostalgie-80"},
-  {g:"Nostalgie", n:"Nostalgie 70", u:"https://streaming.nrjaudio.fm/ouvtu2oarp52?origine=fluxradios&aw_0_1st.station=Nostalgie-70"},
-  {g:"Nostalgie", n:"Nostalgie 90", u:"https://streaming.nrjaudio.fm/ousg2xm4z85f?origine=fluxradios&aw_0_1st.station=Nostalgie-Best-Of-90"},
-  {g:"Nostalgie", n:"Nostalgie 60", u:"https://streaming.nrjaudio.fm/ousrg6m4z85f?origine=fluxradios&aw_0_1st.station=Nostalgie-60"},
-  {g:"Nostalgie", n:"Nostalgie 100% Français 80", u:"https://streaming.nrjaudio.fm/ouo6kg7nfibk?origine=fluxradios&aw_0_1st.station=Nostalgie-100-Francais-80"},
-  {g:"Nostalgie", n:"Nostalgie Disco Fever", u:"https://streaming.nrjaudio.fm/ou4swshtd2ko?origine=fluxradios&aw_0_1st.station=Nostalgie-Disco"},
-  {g:"Nostalgie", n:"Nostalgie Funk", u:"https://streaming.nrjaudio.fm/ouhm27apu6pb?origine=fluxradios&aw_0_1st.station=Nostalgie-Funk"},
-  {g:"Nostalgie", n:"Nostalgie New Wave", u:"https://streaming.nrjaudio.fm/ou8ovpgk7oiu?origine=fluxradios&aw_0_1st.station=Nostalgie-New-Wave"},
-  {g:"Nostalgie", n:"Nostalgie Chansons Françaises", u:"https://streaming.nrjaudio.fm/ou3ci9uizv6i?origine=fluxradios&aw_0_1st.station=Nostalgie-Chansons-Francaises"},
+  var data = { nationales: [], webradios: {} }; // webradios[brand] = [{n,u},...]
+  var brands = [];
+  var currentView = 'nationales';
+  var currentBrand = null;
+  var current = null; // {n, u}
+  var favs = [];
 
-  // ===== NRJ =====
-  {g:"NRJ", n:"NRJ Direct", u:"https://streaming.nrjaudio.fm/oumvmk8fnozc", live:1},
-  {g:"NRJ", n:"NRJ Hits", u:"https://scdn.nrjaudio.fm/adwz1/fr/30043/mp3_128.mp3"},
-  {g:"NRJ", n:"NRJ Dance", u:"https://scdn.nrjaudio.fm/adwz1/fr/30013/mp3_128.mp3"},
-  {g:"NRJ", n:"NRJ Club Hits", u:"https://streaming.nrjaudio.fm/ou2nwdpw5hs7"},
-  {g:"NRJ", n:"NRJ At Work", u:"https://streaming.nrjaudio.fm/ou7xcof3s5gi?origine=fluxradios&aw_0_1st.station=NRJ-At-Work"},
-  {g:"NRJ", n:"NRJ Lounge", u:"https://streaming.nrjaudio.fm/ou7xcof3s5gi?origine=fluxradios&aw_0_1st.station=NRJ-Lounge"},
-  {g:"NRJ", n:"NRJ Classic Rock", u:"https://streaming.nrjaudio.fm/ou7xcof3s5gi?origine=fluxradios&aw_0_1st.station=NRJ-Classic-Rock"},
-  {g:"NRJ", n:"NRJ Hits 90", u:"https://streaming.nrjaudio.fm/ou7xcof3s5gi?origine=fluxradios&aw_0_1st.station=NRJ-Hits-90"},
+  try {
+    favs = JSON.parse(localStorage.getItem('wr_favs') || '[]');
+  } catch (e) { favs = []; }
 
-  // ===== FUN RADIO =====
-  {g:"Fun Radio", n:"Fun Radio Direct", u:"http://icecast.funradio.fr/fun-1-44-128?listen=webCwsBCggNCQgLDQUGBAcGBg", live:1},
-  {g:"Fun Radio", n:"Fun Radio (alt)", u:"http://streaming.radio.funradio.fr/fun-1-44-128"},
-
-  // ===== EUROPE 2 =====
-  {g:"Europe 2", n:"Europe 2 Direct", u:"https://europe2.lmn.fm/europe2.mp3", live:1},
-  {g:"Europe 2", n:"Europe 2 Classics", u:"https://europe2.lmn.fm/vr-wr2.mp3"},
-  {g:"Europe 2", n:"Europe 2 Hits", u:"https://europe2.lmn.fm/vr-wr4.mp3"},
-  {g:"Europe 2", n:"Europe 2 Rock", u:"https://europe2.lmn.fm/vr-wr5.mp3"},
-
-  // ===== AUTRES UTILES =====
-  {g:"Autres", n:"RTL", u:"https://icecast.rtl.fr/rtl-1-44-128?listen=webCwsBCggNCQgLDQUGBAcGBg"},
-  {g:"Autres", n:"RTL2", u:"https://icecast.rtl.fr/rtl2-1-44-128?listen=webCwsBCggNCQgLDQUGBAcGBg"},
-  {g:"Autres", n:"Skyrock", u:"http://icecast.skyrock.net/s/natio_mp3_128k"},
-  {g:"Autres", n:"Chérie FM", u:"https://streaming.nrjaudio.fm/ou7xcof3s5gi?origine=fluxradios&aw_0_1st.station=Cherie"},
-  {g:"Autres", n:"Rire & Chansons", u:"https://streaming.nrjaudio.fm/ou7xcof3s5gi?origine=fluxradios&aw_0_1st.station=Rire"},
-  {g:"Autres", n:"FIP", u:"https://icecast.radiofrance.fr/fip-midfi.mp3"},
-  {g:"Autres", n:"France Inter", u:"https://icecast.radiofrance.fr/franceinter-midfi.mp3"},
-  {g:"Autres", n:"France Info", u:"https://icecast.radiofrance.fr/franceinfo-midfi.mp3"}
-];
-
-// ========== VARIABLES ==========
-var player = document.getElementById('player');
-var nowPlaying = document.getElementById('nowPlaying');
-var playBtn = document.getElementById('playBtn');
-var statusDot = document.getElementById('statusDot');
-var statusText = document.getElementById('statusText');
-var currentUrl = null;
-var favs = [];
-
-// ========== INIT ==========
-try {
-  favs = JSON.parse(localStorage.getItem('webradio_favs') || '[]');
-} catch(e) { favs = []; }
-
-renderAll();
-renderFavs();
-setVol(0.8);
-
-// ========== TABS ==========
-function showTab(name, el) {
-  document.querySelectorAll('.tab').forEach(function(t){ t.className = 'tab'; });
-  document.querySelectorAll('.section').forEach(function(s){ s.className = 'section'; });
-  el.className = 'tab active';
-  document.getElementById('tab-' + name).className = 'section active';
-}
-
-// ========== RENDER ==========
-function renderAll() {
-  var html = '';
-  var lastG = '';
-  stations.forEach(function(s, i) {
-    if (s.g !== lastG) {
-      html += '<div class="group-title">' + s.g + '</div>';
-      lastG = s.g;
-    }
-    var isFav = favs.indexOf(s.u) !== -1;
-    html += '<button class="btn' + (isFav ? ' fav' : '') + '" onclick="play(' + i + ')">' +
-            (s.live ? '<span class="live">LIVE</span>' : '') +
-            s.n +
-            '<span class="star' + (isFav ? ' on' : '') + '" onclick="toggleFav(event,' + i + ')">★</span>' +
-            '</button>';
-  });
-  document.getElementById('tab-all').innerHTML = html;
-}
-
-function renderFavs() {
-  var list = document.getElementById('favList');
-  var empty = document.getElementById('favEmpty');
-  if (favs.length === 0) {
-    list.innerHTML = '';
-    empty.style.display = 'block';
-    return;
+  function setStatus(state, text) {
+    dot.className = 'dot' + (state ? ' ' + state : '');
+    statusText.textContent = text || '';
   }
-  empty.style.display = 'none';
-  var html = '';
-  favs.forEach(function(url) {
-    for (var i = 0; i < stations.length; i++) {
-      if (stations[i].u === url) {
-        var s = stations[i];
-        html += '<button class="btn fav" onclick="play(' + i + ')">' +
-                (s.live ? '<span class="live">LIVE</span>' : '') +
-                s.n +
-                '<span class="star on" onclick="toggleFav(event,' + i + ')">★</span>' +
-                '</button>';
-        break;
+
+  function isFav(url) {
+    for (var i = 0; i < favs.length; i++) {
+      if (favs[i].u === url) return true;
+    }
+    return false;
+  }
+
+  function toggleFav(st) {
+    var idx = -1;
+    for (var i = 0; i < favs.length; i++) {
+      if (favs[i].u === st.u) { idx = i; break; }
+    }
+    if (idx >= 0) favs.splice(idx, 1);
+    else favs.push({ n: st.n, u: st.u });
+    try { localStorage.setItem('wr_favs', JSON.stringify(favs)); } catch (e) {}
+    render();
+  }
+
+  function playStation(st) {
+    if (!st || !st.u) return;
+    current = st;
+    nowEl.textContent = st.n;
+    setStatus('warn', 'Connexion…');
+    playBtn.textContent = '■';
+    audio.src = st.u;
+    audio.load();
+    var p = audio.play();
+    if (p && p.catch) {
+      p.catch(function () {
+        setStatus('err', 'Erreur lecture');
+        playBtn.textContent = '▶';
+      });
+    }
+    render();
+  }
+
+  function stopPlay() {
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+    playBtn.textContent = '▶';
+    setStatus('', 'Prêt');
+  }
+
+  playBtn.onclick = function () {
+    if (!current) return;
+    if (audio.paused) {
+      playStation(current);
+    } else {
+      stopPlay();
+    }
+  };
+
+  vol.oninput = function () {
+    var v = parseInt(vol.value, 10);
+    audio.volume = v / 100;
+    volPct.textContent = v + '%';
+  };
+  audio.volume = 0.8;
+
+  audio.addEventListener('playing', function () {
+    setStatus('ok', 'En lecture');
+    playBtn.textContent = '■';
+  });
+  audio.addEventListener('waiting', function () {
+    setStatus('warn', 'Buffer…');
+  });
+  audio.addEventListener('error', function () {
+    setStatus('err', 'Flux indisponible');
+    playBtn.textContent = '▶';
+  });
+  audio.addEventListener('ended', function () {
+    setStatus('', 'Terminé');
+    playBtn.textContent = '▶';
+  });
+
+  // Tabs
+  document.getElementById('mainTabs').onclick = function (e) {
+    var t = e.target;
+    if (!t.classList.contains('tab')) return;
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+    t.classList.add('active');
+    currentView = t.getAttribute('data-view');
+    if (currentView === 'webradios') {
+      brandBar.classList.add('show');
+      if (!currentBrand && brands.length) currentBrand = brands[0];
+    } else {
+      brandBar.classList.remove('show');
+    }
+    render();
+  };
+
+  brandBar.onclick = function (e) {
+    var t = e.target;
+    if (!t.classList.contains('brand-btn')) return;
+    currentBrand = t.getAttribute('data-brand');
+    var btns = brandBar.querySelectorAll('.brand-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-brand') === currentBrand);
+    }
+    render();
+  };
+
+  function makeStationRow(st) {
+    var div = document.createElement('div');
+    div.className = 'station' + (current && current.u === st.u && !audio.paused ? ' playing' : '');
+    var name = document.createElement('div');
+    name.className = 'name';
+    name.textContent = st.n;
+    var fav = document.createElement('div');
+    fav.className = 'fav' + (isFav(st.u) ? ' on' : '');
+    fav.textContent = isFav(st.u) ? '★' : '☆';
+    fav.onclick = function (e) {
+      e.stopPropagation();
+      toggleFav(st);
+    };
+    div.appendChild(name);
+    div.appendChild(fav);
+    div.onclick = function () { playStation(st); };
+    return div;
+  }
+
+  function render() {
+    listEl.innerHTML = '';
+
+    if (currentView === 'nationales') {
+      if (!data.nationales.length) {
+        listEl.innerHTML = '<div class="msg">Aucune radio nationale</div>';
+        return;
+      }
+      var g = document.createElement('div');
+      g.className = 'group-title';
+      g.textContent = 'Radios direct';
+      listEl.appendChild(g);
+      for (var i = 0; i < data.nationales.length; i++) {
+        listEl.appendChild(makeStationRow(data.nationales[i]));
+      }
+      return;
+    }
+
+    if (currentView === 'favoris') {
+      if (!favs.length) {
+        listEl.innerHTML = '<div class="msg">Aucun favori<br><small>Appuie sur ☆ pour en ajouter</small></div>';
+        return;
+      }
+      var g2 = document.createElement('div');
+      g2.className = 'group-title';
+      g2.textContent = 'Mes favoris';
+      listEl.appendChild(g2);
+      for (var j = 0; j < favs.length; j++) {
+        listEl.appendChild(makeStationRow(favs[j]));
+      }
+      return;
+    }
+
+    // Webradios
+    if (!currentBrand || !data.webradios[currentBrand]) {
+      listEl.innerHTML = '<div class="msg">Choisis une marque</div>';
+      return;
+    }
+    var list = data.webradios[currentBrand];
+    var g3 = document.createElement('div');
+    g3.className = 'group-title';
+    g3.textContent = currentBrand + ' (' + list.length + ')';
+    listEl.appendChild(g3);
+    for (var k = 0; k < list.length; k++) {
+      listEl.appendChild(makeStationRow(list[k]));
+    }
+  }
+
+  function renderBrandBar() {
+    brandBar.innerHTML = '';
+    for (var i = 0; i < brands.length; i++) {
+      var b = document.createElement('div');
+      b.className = 'brand-btn' + (brands[i] === currentBrand ? ' active' : '');
+      b.setAttribute('data-brand', brands[i]);
+      b.textContent = brands[i];
+      brandBar.appendChild(b);
+    }
+  }
+
+  // Parse lien_flux.txt
+  function parseTxt(text) {
+    var lines = text.replace(/\r/g, '').split('\n');
+    var section = null; // 'nationales' | brand name
+    var pendingName = null;
+
+    function isUrl(s) {
+      s = s.trim();
+      return s.indexOf('http://') === 0 || s.indexOf('https://') === 0;
+    }
+
+    function cleanName(s) {
+      return s.replace(/\s+/g, ' ').trim();
+    }
+
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line) {
+        pendingName = null;
+        continue;
+      }
+
+      // Section headers
+      var up = line.toUpperCase();
+      if (up.indexOf('FLUX RADIO') === 0 || up.indexOf('FLUX radio') === 0 || up === 'FLUX RADIO GENERALE :' || up.indexOf('FLUX RADIO GENERALE') === 0) {
+        section = 'nationales';
+        pendingName = null;
+        continue;
+      }
+      if (up.indexOf('WEBRADIO') === 0) {
+        // WEBRADIO CHERIFM :  / WEBRADIO NRJ :  etc.
+        var brand = line.replace(/^WEBRADIO\s+/i, '').replace(/:\s*$/, '').trim();
+        // Normalise noms
+        if (/cheri/i.test(brand)) brand = 'Chérie FM';
+        else if (/^nrj/i.test(brand)) brand = 'NRJ';
+        else if (/rfm/i.test(brand)) brand = 'RFM';
+        else if (/europe/i.test(brand)) brand = 'Europe 2';
+        else if (/fun/i.test(brand)) brand = 'Fun Radio';
+        else if (/nostalgie/i.test(brand)) brand = 'Nostalgie';
+        section = brand;
+        if (!data.webradios[brand]) {
+          data.webradios[brand] = [];
+          brands.push(brand);
+        }
+        pendingName = null;
+        continue;
+      }
+
+      // Nationales : "NAME : url" ou "NAME:url"
+      if (section === 'nationales') {
+        var m = line.match(/^(.+?)\s*:\s*(https?:\/\/\S+)/i);
+        if (m) {
+          data.nationales.push({ n: cleanName(m[1]), u: m[2].trim() });
+        } else if (isUrl(line) && pendingName) {
+          data.nationales.push({ n: pendingName, u: line });
+          pendingName = null;
+        } else if (!isUrl(line)) {
+          pendingName = cleanName(line);
+        }
+        continue;
+      }
+
+      // Webradios : ligne nom puis ligne url
+      if (section && section !== 'nationales') {
+        if (isUrl(line)) {
+          var name = pendingName || 'Sans nom';
+          data.webradios[section].push({ n: name, u: line });
+          pendingName = null;
+        } else {
+          pendingName = cleanName(line);
+        }
       }
     }
-  });
-  list.innerHTML = html;
-}
-
-// ========== FAVORIS ==========
-function toggleFav(e, i) {
-  e.stopPropagation();
-  var url = stations[i].u;
-  var idx = favs.indexOf(url);
-  if (idx === -1) favs.push(url);
-  else favs.splice(idx, 1);
-  try { localStorage.setItem('webradio_favs', JSON.stringify(favs)); } catch(err){}
-  renderAll();
-  renderFavs();
-}
-
-// ========== LECTURE ==========
-function play(i) {
-  var s = stations[i];
-  currentUrl = s.u;
-  nowPlaying.textContent = '⏳ Connexion… ' + s.n;
-  setStatus('warn', 'Connexion…');
-
-  player.src = s.u;
-  player.load();
-
-  var p = player.play();
-  if (p !== undefined) {
-    p.then(function() {
-      nowPlaying.textContent = '🎶 ' + s.n;
-      playBtn.textContent = '❚❚';
-      setStatus('ok', 'En lecture');
-    }).catch(function() {
-      nowPlaying.textContent = '▶️ Appuie sur Play : ' + s.n;
-      playBtn.textContent = '▶';
-      setStatus('warn', 'Appuie sur Play');
-    });
   }
-}
 
-function togglePlay() {
-  if (!currentUrl) return;
-  if (player.paused) {
-    player.play().then(function() {
-      playBtn.textContent = '❚❚';
-      setStatus('ok', 'En lecture');
-    }).catch(function() {
-      setStatus('err', 'Erreur lecture');
-    });
-  } else {
-    player.pause();
-    playBtn.textContent = '▶';
-    setStatus('warn', 'En pause');
+  // Charge le fichier
+  function load() {
+    setStatus('warn', 'Chargement…');
+    var urls = [
+      'lien_flux.txt',
+      './lien_flux.txt',
+      'https://raw.githubusercontent.com/testbricolage8-design/WEBRADIO/main/lien_flux.txt'
+    ];
+    var idx = 0;
+
+    function tryNext() {
+      if (idx >= urls.length) {
+        setStatus('err', 'Fichier introuvable');
+        listEl.innerHTML = '<div class="msg error">Impossible de charger lien_flux.txt<br><small>Place le fichier à côté de index.html</small></div>';
+        return;
+      }
+      var url = urls[idx++];
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', url, true);
+      xhr.timeout = 12000;
+      xhr.onload = function () {
+        if (xhr.status >= 200 && xhr.status < 300 && xhr.responseText) {
+          parseTxt(xhr.responseText);
+          if (!brands.length && !data.nationales.length) {
+            setStatus('err', 'Fichier vide');
+            listEl.innerHTML = '<div class="msg error">Aucune station trouvée dans le fichier</div>';
+            return;
+          }
+          currentBrand = brands[0] || null;
+          renderBrandBar();
+          setStatus('', 'Prêt');
+          render();
+        } else {
+          tryNext();
+        }
+      };
+      xhr.onerror = function () { tryNext(); };
+      xhr.ontimeout = function () { tryNext(); };
+      xhr.send();
+    }
+    tryNext();
   }
-}
 
-function setVol(v) {
-  player.volume = parseFloat(v);
-  document.getElementById('volVal').textContent = Math.round(v * 100) + '%';
-}
-
-function setStatus(type, txt) {
-  statusDot.className = 'dot ' + type;
-  statusText.textContent = txt;
-}
-
-// Events audio
-player.addEventListener('playing', function() {
-  playBtn.textContent = '❚❚';
-  setStatus('ok', 'En lecture');
-});
-player.addEventListener('pause', function() {
-  playBtn.textContent = '▶';
-  setStatus('warn', 'En pause');
-});
-player.addEventListener('error', function() {
-  nowPlaying.textContent = '❌ Flux indisponible';
-  setStatus('err', 'Erreur flux');
-  playBtn.textContent = '▶';
-});
-player.addEventListener('waiting', function() {
-  setStatus('warn', 'Buffer…');
-});
-player.addEventListener('stalled', function() {
-  setStatus('warn', 'Réseau lent…');
-});
+  load();
+})();
 </script>
 </body>
 </html>
