@@ -1,141 +1,423 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>RFM FLUX Player By DVO</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: #0b0b0c;
-            color: #ffffff;
-            margin: 0;
-            padding: 10px;
-            text-align: center;
-        }
-        h1 { font-size: 24px; color: #e2001a; margin: 15px 0 5px 0; font-weight: 900; }
-        .subtitle { font-size: 12px; color: #8e8e93; margin-bottom: 20px; font-weight: bold; letter-spacing: 1px; }
-        
-        .container {
-            max-width: 300px;
-            margin: 0 auto;
-            /* Permet de défiler la liste sans être gêné par le lecteur en bas */
-            padding-bottom: 120px; 
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>WebRadio 4S</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, Helvetica, Arial, sans-serif;
+  background: #111;
+  color: #eee;
+  padding-bottom: 160px;
+  -webkit-text-size-adjust: 100%;
+}
+header {
+  background: #1a1a1a;
+  padding: 12px 14px;
+  border-bottom: 1px solid #333;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.logo { font-size: 18px; font-weight: bold; color: #ff2d55; }
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #aaa;
+}
+.dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #555;
+}
+.dot.ok { background: #30d158; box-shadow: 0 0 6px #30d158; }
+.dot.warn { background: #ff9f0a; }
+.dot.err { background: #ff453a; }
 
-        /* Style des boutons RFM */
-        .btn {
-            display: block;
-            width: 100%;
-            box-sizing: border-box;
-            margin: 8px 0;
-            padding: 14px;
-            background-color: #1c1c1e;
-            border: 1px solid #2c2c2e;
-            color: #ffffff;
-            font-size: 15px;
-            font-weight: bold;
-            border-radius: 8px;
-            text-align: left;
-            -webkit-tap-highlight-color: transparent;
-            transition: background-color 0.2s;
-        }
-        
-        /* Couleur Flash RFM quand on clique */
-        .btn:active {
-            background-color: #e2001a;
-            color: #ffffff;
-            border-color: #e2001a;
-        }
+.tabs {
+  display: flex;
+  background: #1a1a1a;
+  border-bottom: 1px solid #333;
+  position: sticky;
+  top: 58px;
+  z-index: 19;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 12px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #888;
+  border-bottom: 3px solid transparent;
+}
+.tab.active {
+  color: #ff2d55;
+  border-bottom-color: #ff2d55;
+}
 
-        /* Barre de lecture fixe en bas */
-        .player-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background-color: #1c1c1e;
-            border-top: 1px solid #2c2c2e;
-            padding: 10px 0 20px 0; /* Padding ajusté pour un meilleur rendu iOS */
-            box-shadow: 0 -5px 15px rgba(0,0,0,0.8);
-            z-index: 100;
-        }
-        #current-track {
-            font-size: 13px;
-            color: #e2001a;
-            margin: 0 0 8px 0;
-            font-weight: bold;
-            padding: 0 10px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        audio { width: 90%; max-width: 280px; outline: none; }
-    </style>
+.section { display: none; padding: 10px; }
+.section.active { display: block; }
+
+.group-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: #ff2d55;
+  margin: 14px 0 8px;
+  padding-left: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  background: #222;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 13px 12px;
+  margin: 6px 0;
+  border-radius: 10px;
+  font-size: 15px;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { background: #ff2d55; }
+.btn.fav { border-color: #ff2d55; }
+.btn .live {
+  display: inline-block;
+  background: #ff2d55;
+  color: #fff;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 5px;
+  border-radius: 4px;
+  margin-right: 6px;
+}
+.star {
+  float: right;
+  font-size: 18px;
+  color: #555;
+  padding: 0 4px;
+}
+.star.on { color: #ffd60a; }
+
+/* Player fixe */
+.player {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #1a1a1a;
+  border-top: 1px solid #333;
+  padding: 10px 12px 18px;
+  z-index: 50;
+}
+.now {
+  font-size: 13px;
+  color: #ff2d55;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 8px;
+  text-align: center;
+}
+.ctrl-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.play-btn {
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  background: #ff2d55;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  line-height: 54px;
+  text-align: center;
+}
+.vol-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #aaa;
+}
+.vol-row input[type=range] {
+  flex: 1;
+  -webkit-appearance: none;
+  height: 6px;
+  background: #333;
+  border-radius: 3px;
+}
+.vol-row input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  background: #ff2d55;
+  border-radius: 50%;
+}
+audio { display: none; }
+.empty { text-align: center; color: #666; padding: 40px 20px; font-size: 14px; }
+</style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>RFM FLUX DIGITAL</h1>
-        <div class="subtitle">Version 1.1 by DVO 2021</div>
+<header>
+  <div class="logo">WebRadio 4S</div>
+  <div class="status-bar">
+    <div class="dot" id="statusDot"></div>
+    <span id="statusText">Prêt</span>
+  </div>
+</header>
 
-        <button class="btn" onclick="playRadio('https://stream.rfm.fr/rfm.mp3', 'RFM En Direct')">🔴 RFM En Direct</button>
-        
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr4.aac', 'RFM 80\'s')">📼 RFM 80's</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr16.aac', 'RFM 70\'s')">☮️ RFM 70's</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr14.aac', 'RFM Party 80-90')">🪩 RFM Party 80-90</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr5.aac', 'RFM Party 90')">💿 RFM Party 90</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr2.aac', 'RFM Night Fever')">🕺 RFM Night Fever</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr29.aac', 'RFM Disco')">✨ RFM Disco</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr27.aac', 'RFM Funk')">🎸 RFM Funk</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr11.aac', 'RFM 100% Français')">🇫🇷 RFM 100% Français</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr10.aac', 'RFM Pop Rock')">🎸 RFM Pop Rock</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr7.aac', 'Le Top 50 RFM')">🏆 Le Top 50 RFM</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr9.aac', 'RFM Love Songs')">❤️ RFM Love Songs</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr19.aac', 'RFM Cinéma')">🍿 RFM Cinéma</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr17.aac', 'RFM California')">🌴 RFM California</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr6.aac', 'RFM Lounge')">🍸 RFM Lounge</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr8.aac', 'RFM Summer Party')">☀️ RFM Summer Party</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr28.aac', 'RFM Run & Fit')">🏃‍♂️ RFM Run & Fit</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr26.aac', 'RFM On The Road')">🚗 RFM On The Road</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr20.aac', 'RFM Hits 2000')">🎧 RFM Hits 2000</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr21.aac', 'RFM Hits 2010')">📱 RFM Hits 2010</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr12.aac', 'RFM 100% New Wave')">🎹 RFM 100% New Wave</button>
-        <button class="btn" onclick="playRadio('http://stream.rfm.fr/rfm-wr3.aac', 'La Radio Couleur')">🌈 La Radio Couleur</button>
+<div class="tabs">
+  <div class="tab active" onclick="showTab('all', this)">Toutes</div>
+  <div class="tab" onclick="showTab('fav', this)">Favoris ★</div>
+</div>
 
-    </div>
+<div id="tab-all" class="section active"></div>
+<div id="tab-fav" class="section">
+  <div id="favList"></div>
+  <div class="empty" id="favEmpty">Aucun favori.<br>Appuie sur ★ pour en ajouter.</div>
+</div>
 
-    <div class="player-bar">
-        <p id="current-track">Choisissez une webradio RFM</p>
-        <audio id="audio-player" controls preload="none"></audio>
-    </div>
+<div class="player">
+  <div class="now" id="nowPlaying">Choisis une radio</div>
+  <div class="ctrl-row">
+    <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+  </div>
+  <div class="vol-row">
+    <span>Vol</span>
+    <input type="range" id="vol" min="0" max="1" step="0.05" value="0.8" oninput="setVol(this.value)">
+    <span id="volVal">80%</span>
+  </div>
+</div>
 
-    <script>
-        function playRadio(url, name) {
-            var player = document.getElementById('audio-player');
-            var status = document.getElementById('current-track');
-            
-            // Met à jour le texte
-            status.innerHTML = "⏳ Connexion : " + name + "...";
-            
-            // Charge la nouvelle source AAC
-            player.src = url;
-            player.load();
-            
-            // Lance la lecture
-            var playPromise = player.play();
-            
-            // Gestion des erreurs (très important pour Safari iOS)
-            if (playPromise !== undefined) {
-                playPromise.then(function() {
-                    status.innerHTML = "🎶 " + name;
-                }).catch(function(error) {
-                    // Sur les vieux iOS, l'autoplay peut être bloqué la première fois.
-                    status.innerHTML = "▶️ Cliquez sur PLAY ci-dessous : " + name;
-                });
-            }
-        }
-    </script>
+<audio id="player" preload="none"></audio>
 
+<script>
+// ========== FLUX (AAC / MP3) ==========
+var stations = [
+  // ===== RFM =====
+  {g:"RFM", n:"RFM Direct", u:"https://stream.rfm.fr/rfm.mp3", live:1},
+  {g:"RFM", n:"RFM 80's", u:"https://stream.rfm.fr/rfm-wr4.aac"},
+  {g:"RFM", n:"RFM 70's", u:"https://stream.rfm.fr/rfm-wr16.aac"},
+  {g:"RFM", n:"RFM Party 80-90", u:"https://stream.rfm.fr/rfm-wr14.aac"},
+  {g:"RFM", n:"RFM Party 90", u:"https://stream.rfm.fr/rfm-wr5.aac"},
+  {g:"RFM", n:"RFM Night Fever", u:"https://stream.rfm.fr/rfm-wr2.aac"},
+  {g:"RFM", n:"RFM Disco", u:"https://stream.rfm.fr/rfm-wr29.aac"},
+  {g:"RFM", n:"RFM Funk", u:"https://stream.rfm.fr/rfm-wr27.aac"},
+  {g:"RFM", n:"RFM 100% Français", u:"https://stream.rfm.fr/rfm-wr11.aac"},
+  {g:"RFM", n:"RFM Love Songs", u:"https://stream.rfm.fr/rfm-wr9.aac"},
+  {g:"RFM", n:"RFM Lounge", u:"https://stream.rfm.fr/rfm-wr6.aac"},
+  {g:"RFM", n:"RFM Hits 2000", u:"https://stream.rfm.fr/rfm-wr20.aac"},
+  {g:"RFM", n:"RFM Hits 2010", u:"https://stream.rfm.fr/rfm-wr21.aac"},
+  {g:"RFM", n:"RFM New Wave", u:"https://stream.rfm.fr/rfm-wr12.aac"},
+
+  // ===== NOSTALGIE =====
+  {g:"Nostalgie", n:"Nostalgie Direct", u:"https://streaming.nrjaudio.fm/oug7girb92oc", live:1},
+  {g:"Nostalgie", n:"Nostalgie 80", u:"https://streaming.nrjaudio.fm/ou8ovpgk7oiu?origine=fluxradios&aw_0_1st.station=Nostalgie-80"},
+  {g:"Nostalgie", n:"Nostalgie 70", u:"https://streaming.nrjaudio.fm/ouvtu2oarp52?origine=fluxradios&aw_0_1st.station=Nostalgie-70"},
+  {g:"Nostalgie", n:"Nostalgie 90", u:"https://streaming.nrjaudio.fm/ousg2xm4z85f?origine=fluxradios&aw_0_1st.station=Nostalgie-Best-Of-90"},
+  {g:"Nostalgie", n:"Nostalgie 60", u:"https://streaming.nrjaudio.fm/ousrg6m4z85f?origine=fluxradios&aw_0_1st.station=Nostalgie-60"},
+  {g:"Nostalgie", n:"Nostalgie 100% Français 80", u:"https://streaming.nrjaudio.fm/ouo6kg7nfibk?origine=fluxradios&aw_0_1st.station=Nostalgie-100-Francais-80"},
+  {g:"Nostalgie", n:"Nostalgie Disco Fever", u:"https://streaming.nrjaudio.fm/ou4swshtd2ko?origine=fluxradios&aw_0_1st.station=Nostalgie-Disco"},
+  {g:"Nostalgie", n:"Nostalgie Funk", u:"https://streaming.nrjaudio.fm/ouhm27apu6pb?origine=fluxradios&aw_0_1st.station=Nostalgie-Funk"},
+  {g:"Nostalgie", n:"Nostalgie New Wave", u:"https://streaming.nrjaudio.fm/ou8ovpgk7oiu?origine=fluxradios&aw_0_1st.station=Nostalgie-New-Wave"},
+  {g:"Nostalgie", n:"Nostalgie Chansons Françaises", u:"https://streaming.nrjaudio.fm/ou3ci9uizv6i?origine=fluxradios&aw_0_1st.station=Nostalgie-Chansons-Francaises"},
+
+  // ===== NRJ =====
+  {g:"NRJ", n:"NRJ Direct", u:"https://streaming.nrjaudio.fm/oumvmk8fnozc", live:1},
+  {g:"NRJ", n:"NRJ Hits", u:"https://scdn.nrjaudio.fm/adwz1/fr/30043/mp3_128.mp3"},
+  {g:"NRJ", n:"NRJ Dance", u:"https://scdn.nrjaudio.fm/adwz1/fr/30013/mp3_128.mp3"},
+  {g:"NRJ", n:"NRJ Club Hits", u:"https://streaming.nrjaudio.fm/ou2nwdpw5hs7"},
+  {g:"NRJ", n:"NRJ At Work", u:"https://streaming.nrjaudio.fm/ou7xcof3s5gi?origine=fluxradios&aw_0_1st.station=NRJ-At-Work"},
+  {g:"NRJ", n:"NRJ Lounge", u:"https://streaming.nrjaudio.fm/ou7xcof3s5gi?origine=fluxradios&aw_0_1st.station=NRJ-Lounge"},
+  {g:"NRJ", n:"NRJ Classic Rock", u:"https://streaming.nrjaudio.fm/ou7xcof3s5gi?origine=fluxradios&aw_0_1st.station=NRJ-Classic-Rock"},
+  {g:"NRJ", n:"NRJ Hits 90", u:"https://streaming.nrjaudio.fm/ou7xcof3s5gi?origine=fluxradios&aw_0_1st.station=NRJ-Hits-90"},
+
+  // ===== FUN RADIO =====
+  {g:"Fun Radio", n:"Fun Radio Direct", u:"http://icecast.funradio.fr/fun-1-44-128?listen=webCwsBCggNCQgLDQUGBAcGBg", live:1},
+  {g:"Fun Radio", n:"Fun Radio (alt)", u:"http://streaming.radio.funradio.fr/fun-1-44-128"},
+
+  // ===== EUROPE 2 =====
+  {g:"Europe 2", n:"Europe 2 Direct", u:"https://europe2.lmn.fm/europe2.mp3", live:1},
+  {g:"Europe 2", n:"Europe 2 Classics", u:"https://europe2.lmn.fm/vr-wr2.mp3"},
+  {g:"Europe 2", n:"Europe 2 Hits", u:"https://europe2.lmn.fm/vr-wr4.mp3"},
+  {g:"Europe 2", n:"Europe 2 Rock", u:"https://europe2.lmn.fm/vr-wr5.mp3"},
+
+  // ===== AUTRES UTILES =====
+  {g:"Autres", n:"RTL", u:"https://icecast.rtl.fr/rtl-1-44-128?listen=webCwsBCggNCQgLDQUGBAcGBg"},
+  {g:"Autres", n:"RTL2", u:"https://icecast.rtl.fr/rtl2-1-44-128?listen=webCwsBCggNCQgLDQUGBAcGBg"},
+  {g:"Autres", n:"Skyrock", u:"http://icecast.skyrock.net/s/natio_mp3_128k"},
+  {g:"Autres", n:"Chérie FM", u:"https://streaming.nrjaudio.fm/ou7xcof3s5gi?origine=fluxradios&aw_0_1st.station=Cherie"},
+  {g:"Autres", n:"Rire & Chansons", u:"https://streaming.nrjaudio.fm/ou7xcof3s5gi?origine=fluxradios&aw_0_1st.station=Rire"},
+  {g:"Autres", n:"FIP", u:"https://icecast.radiofrance.fr/fip-midfi.mp3"},
+  {g:"Autres", n:"France Inter", u:"https://icecast.radiofrance.fr/franceinter-midfi.mp3"},
+  {g:"Autres", n:"France Info", u:"https://icecast.radiofrance.fr/franceinfo-midfi.mp3"}
+];
+
+// ========== VARIABLES ==========
+var player = document.getElementById('player');
+var nowPlaying = document.getElementById('nowPlaying');
+var playBtn = document.getElementById('playBtn');
+var statusDot = document.getElementById('statusDot');
+var statusText = document.getElementById('statusText');
+var currentUrl = null;
+var favs = [];
+
+// ========== INIT ==========
+try {
+  favs = JSON.parse(localStorage.getItem('webradio_favs') || '[]');
+} catch(e) { favs = []; }
+
+renderAll();
+renderFavs();
+setVol(0.8);
+
+// ========== TABS ==========
+function showTab(name, el) {
+  document.querySelectorAll('.tab').forEach(function(t){ t.className = 'tab'; });
+  document.querySelectorAll('.section').forEach(function(s){ s.className = 'section'; });
+  el.className = 'tab active';
+  document.getElementById('tab-' + name).className = 'section active';
+}
+
+// ========== RENDER ==========
+function renderAll() {
+  var html = '';
+  var lastG = '';
+  stations.forEach(function(s, i) {
+    if (s.g !== lastG) {
+      html += '<div class="group-title">' + s.g + '</div>';
+      lastG = s.g;
+    }
+    var isFav = favs.indexOf(s.u) !== -1;
+    html += '<button class="btn' + (isFav ? ' fav' : '') + '" onclick="play(' + i + ')">' +
+            (s.live ? '<span class="live">LIVE</span>' : '') +
+            s.n +
+            '<span class="star' + (isFav ? ' on' : '') + '" onclick="toggleFav(event,' + i + ')">★</span>' +
+            '</button>';
+  });
+  document.getElementById('tab-all').innerHTML = html;
+}
+
+function renderFavs() {
+  var list = document.getElementById('favList');
+  var empty = document.getElementById('favEmpty');
+  if (favs.length === 0) {
+    list.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  var html = '';
+  favs.forEach(function(url) {
+    for (var i = 0; i < stations.length; i++) {
+      if (stations[i].u === url) {
+        var s = stations[i];
+        html += '<button class="btn fav" onclick="play(' + i + ')">' +
+                (s.live ? '<span class="live">LIVE</span>' : '') +
+                s.n +
+                '<span class="star on" onclick="toggleFav(event,' + i + ')">★</span>' +
+                '</button>';
+        break;
+      }
+    }
+  });
+  list.innerHTML = html;
+}
+
+// ========== FAVORIS ==========
+function toggleFav(e, i) {
+  e.stopPropagation();
+  var url = stations[i].u;
+  var idx = favs.indexOf(url);
+  if (idx === -1) favs.push(url);
+  else favs.splice(idx, 1);
+  try { localStorage.setItem('webradio_favs', JSON.stringify(favs)); } catch(err){}
+  renderAll();
+  renderFavs();
+}
+
+// ========== LECTURE ==========
+function play(i) {
+  var s = stations[i];
+  currentUrl = s.u;
+  nowPlaying.textContent = '⏳ Connexion… ' + s.n;
+  setStatus('warn', 'Connexion…');
+
+  player.src = s.u;
+  player.load();
+
+  var p = player.play();
+  if (p !== undefined) {
+    p.then(function() {
+      nowPlaying.textContent = '🎶 ' + s.n;
+      playBtn.textContent = '❚❚';
+      setStatus('ok', 'En lecture');
+    }).catch(function() {
+      nowPlaying.textContent = '▶️ Appuie sur Play : ' + s.n;
+      playBtn.textContent = '▶';
+      setStatus('warn', 'Appuie sur Play');
+    });
+  }
+}
+
+function togglePlay() {
+  if (!currentUrl) return;
+  if (player.paused) {
+    player.play().then(function() {
+      playBtn.textContent = '❚❚';
+      setStatus('ok', 'En lecture');
+    }).catch(function() {
+      setStatus('err', 'Erreur lecture');
+    });
+  } else {
+    player.pause();
+    playBtn.textContent = '▶';
+    setStatus('warn', 'En pause');
+  }
+}
+
+function setVol(v) {
+  player.volume = parseFloat(v);
+  document.getElementById('volVal').textContent = Math.round(v * 100) + '%';
+}
+
+function setStatus(type, txt) {
+  statusDot.className = 'dot ' + type;
+  statusText.textContent = txt;
+}
+
+// Events audio
+player.addEventListener('playing', function() {
+  playBtn.textContent = '❚❚';
+  setStatus('ok', 'En lecture');
+});
+player.addEventListener('pause', function() {
+  playBtn.textContent = '▶';
+  setStatus('warn', 'En pause');
+});
+player.addEventListener('error', function() {
+  nowPlaying.textContent = '❌ Flux indisponible';
+  setStatus('err', 'Erreur flux');
+  playBtn.textContent = '▶';
+});
+player.addEventListener('waiting', function() {
+  setStatus('warn', 'Buffer…');
+});
+player.addEventListener('stalled', function() {
+  setStatus('warn', 'Réseau lent…');
+});
+</script>
 </body>
 </html>
