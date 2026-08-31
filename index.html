@@ -8,87 +8,93 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{font-family:-apple-system,Helvetica,Arial,sans-serif;background:#0a0a0a;color:#f0f0f0;display:flex;flex-direction:column;overflow:hidden}
-.top{background:#161616;padding:12px 14px 10px;border-bottom:1px solid #2a2a2a;flex-shrink:0}
-.top-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.logo{font-size:17px;font-weight:700}.logo span{color:#ff8c2a}
-.badge{display:flex;align-items:center;gap:6px;font-size:11px;color:#999;background:#222;padding:4px 10px;border-radius:16px}
-.led{width:8px;height:8px;border-radius:50%;background:#555}
-.led.on{background:#3ddc84;box-shadow:0 0 6px #3ddc84}
-.led.wait{background:#f5a623}
-.led.off{background:#e74c3c}
-.nav{display:flex;gap:6px}
-.nav-btn{flex:1;text-align:center;padding:10px 4px;font-size:13px;font-weight:600;color:#777;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px}
-.nav-btn.on{color:#fff;background:#ff8c2a;border-color:#ff8c2a}
-.subnav{display:none;padding:8px 10px 0;background:#111;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;flex-shrink:0;border-bottom:1px solid #222}
-.subnav.show{display:block}
-.chip{display:inline-block;padding:7px 12px;margin:0 4px 8px 0;font-size:12px;font-weight:600;color:#999;background:#1c1c1c;border:1px solid #333;border-radius:16px}
-.chip.on{color:#ff8c2a;border-color:#ff8c2a}
-.list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 0 175px}
-.section{padding:10px 14px 4px;font-size:11px;font-weight:700;color:#ff8c2a;text-transform:uppercase;letter-spacing:.8px}
-.row{display:flex;align-items:center;margin:0 10px 6px;padding:0;background:#161616;border:1px solid #222;border-radius:10px;min-height:50px;overflow:hidden}
-.row.live{border-color:#3ddc84;background:#122018}
-.row a.play-link{
-  flex:1;display:flex;align-items:center;padding:12px 12px;
-  color:inherit;text-decoration:none;font-size:15px;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:50px;
+body{
+  font-family:-apple-system,Helvetica,Arial,sans-serif;
+  background:#0a0a0a;color:#eee;
+  display:flex;flex-direction:column;overflow:hidden;
 }
-.row a.play-link:active{background:#1e1e1e}
-.row .star{width:44px;height:50px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#444;flex-shrink:0;border:none;background:transparent}
-.row .star.yes{color:#f1c40f}
-.empty{padding:36px 18px;text-align:center;color:#666;font-size:14px;line-height:1.5}
-.bar{position:fixed;bottom:0;left:0;right:0;background:#141414;border-top:1px solid #2a2a2a;padding:12px 14px 16px;z-index:100}
-.track{font-size:14px;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track-sub{font-size:11px;color:#777;margin-bottom:8px}
-.hint{font-size:11px;color:#666;margin-bottom:8px;line-height:1.35}
-.ctrl{display:flex;align-items:center;gap:10px}
-.btn{flex:1;padding:12px 8px;border:none;border-radius:10px;font-size:14px;font-weight:600}
-.btn-main{background:#ff8c2a;color:#fff}
-.btn-alt{background:#2a2a2a;color:#ddd;border:1px solid #444}
-.audio-box{margin-top:8px}
-.audio-box audio{width:100%;height:36px}
+header{
+  background:#161616;padding:12px 14px;
+  border-bottom:1px solid #2a2a2a;flex-shrink:0;
+}
+header h1{font-size:17px;font-weight:700}
+header h1 span{color:#ff8c2a}
+.tabs{
+  display:flex;gap:6px;margin-top:10px;
+}
+.tab{
+  flex:1;text-align:center;padding:9px 4px;
+  font-size:13px;font-weight:600;color:#777;
+  background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;
+}
+.tab.on{color:#fff;background:#ff8c2a;border-color:#ff8c2a}
+.sub{
+  display:none;padding:8px 10px 0;background:#111;
+  overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;
+  border-bottom:1px solid #222;flex-shrink:0;
+}
+.sub.show{display:block}
+.chip{
+  display:inline-block;padding:6px 12px;margin:0 4px 8px 0;
+  font-size:12px;font-weight:600;color:#999;
+  background:#1c1c1c;border:1px solid #333;border-radius:16px;
+}
+.chip.on{color:#ff8c2a;border-color:#ff8c2a}
+.list{
+  flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:8px 0 120px;
+}
+.sec{
+  padding:10px 14px 4px;font-size:11px;font-weight:700;
+  color:#ff8c2a;text-transform:uppercase;letter-spacing:.6px;
+}
+.item{
+  display:block;margin:0 10px 6px;padding:13px 14px;
+  background:#161616;border:1px solid #222;border-radius:10px;
+  font-size:15px;color:#eee;text-decoration:none;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.item:active{background:#222}
+.item.on{border-color:#ff8c2a;background:#1a1510}
+.empty{padding:40px 16px;text-align:center;color:#666;font-size:14px}
+.player{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#141414;border-top:1px solid #2a2a2a;
+  padding:10px 14px 14px;z-index:50;
+}
+.now{
+  font-size:13px;font-weight:600;margin-bottom:8px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  min-height:18px;color:#ccc;
+}
+audio{width:100%;height:40px;display:block}
 </style>
 </head>
 <body>
-<div class="top">
-  <div class="top-row">
-    <div class="logo">Web<span>Radio</span></div>
-    <div class="badge"><div class="led" id="led"></div><span id="st">Prêt</span></div>
+
+<header>
+  <h1>Web<span>Radio</span></h1>
+  <div class="tabs" id="tabs">
+    <div class="tab on" data-v="n">Direct</div>
+    <div class="tab" data-v="w">Webradios</div>
+    <div class="tab" data-v="f">Favoris</div>
   </div>
-  <div class="nav" id="nav">
-    <div class="nav-btn on" data-v="n">Direct</div>
-    <div class="nav-btn" data-v="w">Webradios</div>
-    <div class="nav-btn" data-v="f">Favoris</div>
-  </div>
-</div>
-<div class="subnav" id="subnav"></div>
+</header>
+
+<div class="sub" id="sub"></div>
 <div class="list" id="list"><div class="empty">Chargement…</div></div>
 
-<div class="bar">
-  <div class="track" id="track">Aucune station</div>
-  <div class="track-sub" id="trackSub">Touche une radio</div>
-  <div class="hint">Sur iPhone : utilise le lecteur ci-dessous ou « Ouvrir » (lecteur système).</div>
-  <div class="audio-box">
-    <audio id="player" controls preload="none" playsinline webkit-playsinline></audio>
-  </div>
-  <div class="ctrl" style="margin-top:8px">
-    <button class="btn btn-alt" id="btnOpen" type="button">Ouvrir</button>
-    <button class="btn btn-main" id="btnStop" type="button">Stop</button>
-  </div>
+<div class="player">
+  <div class="now" id="now">Aucune radio</div>
+  <audio id="audio" controls preload="none" playsinline webkit-playsinline></audio>
 </div>
 
 <script>
 (function(){
-  var player = document.getElementById('player');
+  var audio = document.getElementById('audio');
   var list = document.getElementById('list');
-  var subnav = document.getElementById('subnav');
-  var track = document.getElementById('track');
-  var trackSub = document.getElementById('trackSub');
-  var led = document.getElementById('led');
-  var st = document.getElementById('st');
-  var btnOpen = document.getElementById('btnOpen');
-  var btnStop = document.getElementById('btnStop');
-
+  var sub = document.getElementById('sub');
+  var now = document.getElementById('now');
   var DB = {n:[], w:{}};
   var brands = [];
   var view = 'n';
@@ -96,204 +102,134 @@ body{font-family:-apple-system,Helvetica,Arial,sans-serif;background:#0a0a0a;col
   var cur = null;
   var favs = [];
 
-  try { favs = JSON.parse(localStorage.getItem('wr2_fav')||'[]'); } catch(e){}
+  try { favs = JSON.parse(localStorage.getItem('wr_fav')||'[]'); } catch(e){}
 
-  function status(mode, txt) {
-    led.className = 'led' + (mode ? ' '+mode : '');
-    st.textContent = txt || 'Prêt';
-  }
-
-  function fixUrl(url) {
-    if (!url) return url;
-    var u = url.trim();
-    // RFM / Europe2 → HTTPS MP3 connus
-    if (/rfm\.(fr|lmn\.fm)\/rfm\.mp3/i.test(u) || /stream\.rfm\.fr\/rfm\.mp3/i.test(u))
+  function fix(u){
+    if(!u) return u;
+    u = u.trim();
+    if(/stream\.rfm\.fr\/rfm\.mp3|rfm\.lmn\.fm\/rfm\.mp3/i.test(u))
       return 'https://rfm.lmn.fm/rfm.mp3';
-    if (/europe2\.lmn\.fm\/europe2\.mp3/i.test(u))
+    if(/europe2\.lmn\.fm\/europe2\.mp3/i.test(u))
       return 'https://europe2.lmn.fm/europe2.mp3';
-    if (/icecast\.radiofrance\.fr\//i.test(u))
+    if(/icecast\.radiofrance\.fr\/|\.infomaniak\.ch\/|streaming\.nrjaudio\.fm\//i.test(u))
       return u.replace(/^http:/,'https:');
-    if (/\.infomaniak\.ch\//i.test(u))
-      return u.replace(/^http:/,'https:');
-    if (/streaming\.nrjaudio\.fm\//i.test(u))
-      return u.replace(/^http:/,'https:');
-    // RFM webradios
-    if (/rfm\.fr\/rfm-wr|rfm\.lmn\.fm\/rfm-wr/i.test(u)) {
-      u = u.replace(/^http:/,'https:');
-      u = u.replace('stream.rfm.fr','rfm.lmn.fm');
-      return u;
-    }
-    if (/europe2\.lmn\.fm\/vr-wr|wr\.lmn\.fm\/vr-wr/i.test(u))
+    if(/stream\.rfm\.fr\/rfm-wr|rfm\.lmn\.fm\/rfm-wr/i.test(u))
+      return u.replace(/^http:/,'https:').replace('stream.rfm.fr','rfm.lmn.fm');
+    if(/europe2\.lmn\.fm\/vr-wr|wr\.lmn\.fm\/vr-wr/i.test(u))
       return u.replace(/^http:/,'https:');
     return u;
   }
 
-  function favOn(u) {
-    for (var i=0;i<favs.length;i++) if (favs[i].u===u) return true;
+  function isFav(u){
+    for(var i=0;i<favs.length;i++) if(favs[i].u===u) return true;
     return false;
   }
-  function saveFav() {
-    try { localStorage.setItem('wr2_fav', JSON.stringify(favs)); } catch(e){}
-  }
-  function toggleFav(s) {
-    var i; for (i=0;i<favs.length;i++) if (favs[i].u===s.u) break;
-    if (i<favs.length) favs.splice(i,1); else favs.push({n:s.n,u:s.u});
-    saveFav(); draw();
-  }
 
-  function selectStation(s) {
+  function play(s){
     cur = s;
-    var url = fixUrl(s.u);
-    track.textContent = s.n;
-    trackSub.textContent = 'Station sélectionnée';
-    status('wait', 'Prêt');
-
-    // Charge dans le lecteur natif HTML5 (avec controls visibles)
-    try { player.pause(); } catch(e){}
-    player.removeAttribute('src');
-    player.load();
-    player.src = url;
-    // Ne force PAS play() en JS → l'utilisateur appuie sur ▶ du contrôle natif
-    // (beaucoup plus fiable sur iPhone)
-
+    now.textContent = s.n;
+    var url = fix(s.u);
+    try { audio.pause(); } catch(e){}
+    audio.src = url;
+    audio.load();
+    var p = audio.play();
+    if(p && p.catch) p.catch(function(){});
+    // mémorise en favori au long press? non, simple: double-tap star via long... keep simple: add to fav on second menu only via holding - skip, user didn't ask
     draw();
   }
 
-  function openNative() {
-    if (!cur) {
-      trackSub.textContent = 'Choisis d’abord une radio';
-      return;
-    }
-    var url = fixUrl(cur.u);
-    // Ouvre comme quand tu testes le lien → lecteur système iPhone
-    status('on', 'Lecteur système');
-    trackSub.textContent = 'Ouverture du lecteur iPhone…';
-    window.location.href = url;
+  // Long press on item to toggle fav - optional simple: star in name? Keep pure click = play only
+  // Favoris: long-press 0.6s
+  function bindItem(el, s){
+    var timer = null;
+    el.addEventListener('touchstart', function(e){
+      timer = setTimeout(function(){
+        timer = null;
+        var i; for(i=0;i<favs.length;i++) if(favs[i].u===s.u) break;
+        if(i<favs.length) favs.splice(i,1);
+        else favs.push({n:s.n,u:s.u});
+        try{ localStorage.setItem('wr_fav', JSON.stringify(favs)); }catch(e){}
+        draw();
+      }, 600);
+    }, {passive:true});
+    el.addEventListener('touchend', function(){ if(timer){ clearTimeout(timer); timer=null; } });
+    el.addEventListener('touchmove', function(){ if(timer){ clearTimeout(timer); timer=null; } });
+    el.onclick = function(e){ e.preventDefault(); play(s); };
   }
 
-  btnOpen.onclick = openNative;
-
-  btnStop.onclick = function(){
-    try { player.pause(); } catch(e){}
-    try { player.removeAttribute('src'); player.load(); } catch(e){}
-    status('', 'Stop');
-    trackSub.textContent = 'Arrêté';
-    draw();
-  };
-
-  player.addEventListener('playing', function(){
-    status('on', 'En lecture');
-    trackSub.textContent = 'Lecture en cours';
-    draw();
-  });
-  player.addEventListener('pause', function(){
-    if (player.currentTime > 0) {
-      status('', 'Pause');
-      trackSub.textContent = 'En pause';
-    }
-  });
-  player.addEventListener('error', function(){
-    status('off', 'Erreur audio');
-    trackSub.textContent = 'Utilise le bouton « Ouvrir » (lecteur iPhone)';
-  });
-  player.addEventListener('waiting', function(){
-    status('wait', 'Buffer');
-  });
-
-  document.getElementById('nav').onclick = function(e){
+  document.getElementById('tabs').onclick = function(e){
     var t = e.target;
-    if (!t.getAttribute('data-v')) return;
-    var bs = document.querySelectorAll('.nav-btn');
-    for (var i=0;i<bs.length;i++) bs[i].classList.remove('on');
+    if(!t.getAttribute('data-v')) return;
+    var tabs = document.querySelectorAll('.tab');
+    for(var i=0;i<tabs.length;i++) tabs[i].classList.remove('on');
     t.classList.add('on');
     view = t.getAttribute('data-v');
-    if (view==='w') {
-      subnav.classList.add('show');
-      if (!brand && brands.length) brand = brands[0];
-    } else subnav.classList.remove('show');
+    if(view==='w'){
+      sub.classList.add('show');
+      if(!brand && brands.length) brand = brands[0];
+    } else sub.classList.remove('show');
     draw();
   };
 
-  subnav.onclick = function(e){
+  sub.onclick = function(e){
     var t = e.target;
-    if (!t.classList.contains('chip')) return;
+    if(!t.classList.contains('chip')) return;
     brand = t.getAttribute('data-b');
-    var chips = subnav.querySelectorAll('.chip');
-    for (var i=0;i<chips.length;i++)
+    var chips = sub.querySelectorAll('.chip');
+    for(var i=0;i<chips.length;i++)
       chips[i].classList.toggle('on', chips[i].getAttribute('data-b')===brand);
     draw();
   };
 
-  function row(s){
-    var d = document.createElement('div');
-    var live = cur && cur.u === s.u;
-    d.className = 'row' + (live ? ' live' : '');
-
-    // LIEN réel = même comportement que "ouvrir le lien"
-    var a = document.createElement('a');
-    a.className = 'play-link';
-    a.href = fixUrl(s.u);
-    a.textContent = s.n;
-    // Sur iPhone : long-press ou clic peut ouvrir le flux.
-    // On intercepte pour rester dans l'app + charger le player
-    a.onclick = function(ev){
-      ev.preventDefault();
-      selectStation(s);
-      return false;
-    };
-
-    var star = document.createElement('button');
-    star.type = 'button';
-    star.className = 'star' + (favOn(s.u) ? ' yes' : '');
-    star.textContent = favOn(s.u) ? '★' : '☆';
-    star.onclick = function(ev){
-      ev.preventDefault();
-      ev.stopPropagation();
-      toggleFav(s);
-    };
-
-    d.appendChild(a);
-    d.appendChild(star);
-    return d;
-  }
-
   function draw(){
     list.innerHTML = '';
-    if (view==='n'){
-      if (!DB.n.length){ list.innerHTML='<div class="empty">Aucune radio</div>'; return; }
-      var t=document.createElement('div'); t.className='section'; t.textContent='Radios en direct'; list.appendChild(t);
-      for (var i=0;i<DB.n.length;i++) list.appendChild(row(DB.n[i]));
+    function addSec(title){
+      var s = document.createElement('div');
+      s.className = 'sec'; s.textContent = title; list.appendChild(s);
+    }
+    function addItem(s){
+      var a = document.createElement('a');
+      a.className = 'item' + (cur && cur.u===s.u ? ' on' : '');
+      a.href = fix(s.u);
+      a.textContent = (isFav(s.u) ? '★ ' : '') + s.n;
+      bindItem(a, s);
+      list.appendChild(a);
+    }
+    if(view==='n'){
+      if(!DB.n.length){ list.innerHTML='<div class="empty">Aucune radio</div>'; return; }
+      addSec('En direct');
+      for(var i=0;i<DB.n.length;i++) addItem(DB.n[i]);
       return;
     }
-    if (view==='f'){
-      if (!favs.length){ list.innerHTML='<div class="empty">Pas de favoris<br>Touche ☆</div>'; return; }
-      var t2=document.createElement('div'); t2.className='section'; t2.textContent='Favoris'; list.appendChild(t2);
-      for (var j=0;j<favs.length;j++) list.appendChild(row(favs[j]));
+    if(view==='f'){
+      if(!favs.length){ list.innerHTML='<div class="empty">Appui long sur une radio pour l’ajouter aux favoris</div>'; return; }
+      addSec('Favoris');
+      for(var j=0;j<favs.length;j++) addItem(favs[j]);
       return;
     }
-    if (!brand || !DB.w[brand]){ list.innerHTML='<div class="empty">Choisis une marque</div>'; return; }
+    if(!brand||!DB.w[brand]){ list.innerHTML='<div class="empty">Choisis une marque</div>'; return; }
+    addSec(brand);
     var arr = DB.w[brand];
-    var t3=document.createElement('div'); t3.className='section'; t3.textContent=brand+' · '+arr.length; list.appendChild(t3);
-    for (var k=0;k<arr.length;k++) list.appendChild(row(arr[k]));
+    for(var k=0;k<arr.length;k++) addItem(arr[k]);
   }
 
   function drawChips(){
-    subnav.innerHTML='';
-    for (var i=0;i<brands.length;i++){
-      var c=document.createElement('div');
-      c.className='chip'+(brands[i]===brand?' on':'');
-      c.setAttribute('data-b',brands[i]);
-      c.textContent=brands[i];
-      subnav.appendChild(c);
+    sub.innerHTML = '';
+    for(var i=0;i<brands.length;i++){
+      var c = document.createElement('div');
+      c.className = 'chip'+(brands[i]===brand?' on':'');
+      c.setAttribute('data-b', brands[i]);
+      c.textContent = brands[i];
+      sub.appendChild(c);
     }
   }
 
   function parse(text){
-    var lines=text.replace(/\r/g,'').split('\n');
+    var lines = text.replace(/\r/g,'').split('\n');
     var sec=null, pending=null;
     function isUrl(s){ return /^https?:\/\//i.test(s.trim()); }
-    function nameOf(s){ return s.replace(/\s+/g,' ').trim(); }
-    function brandOf(raw){
+    function nm(s){ return s.replace(/\s+/g,' ').trim(); }
+    function br(raw){
       var b=raw.replace(/^WEBRADIO\s+/i,'').replace(/:\s*$/,'').trim();
       if(/cheri/i.test(b)) return 'Chérie FM';
       if(/^nrj/i.test(b)) return 'NRJ';
@@ -303,40 +239,35 @@ body{font-family:-apple-system,Helvetica,Arial,sans-serif;background:#0a0a0a;col
       if(/nostalgie/i.test(b)) return 'Nostalgie';
       return b||'Autres';
     }
-    for (var i=0;i<lines.length;i++){
+    for(var i=0;i<lines.length;i++){
       var line=lines[i].trim();
       if(!line){ pending=null; continue; }
       var up=line.toUpperCase();
       if(up.indexOf('FLUX RADIO')===0){ sec='n'; pending=null; continue; }
       if(up.indexOf('WEBRADIO')===0){
-        sec=brandOf(line);
+        sec=br(line);
         if(!DB.w[sec]){ DB.w[sec]=[]; brands.push(sec); }
         pending=null; continue;
       }
       if(sec==='n'){
         var m=line.match(/^(.+?)\s*:\s*(https?:\/\/\S+)/i);
-        if(m) DB.n.push({n:nameOf(m[1]),u:m[2].trim()});
+        if(m) DB.n.push({n:nm(m[1]),u:m[2].trim()});
         else if(isUrl(line)&&pending){ DB.n.push({n:pending,u:line.trim()}); pending=null; }
-        else if(!isUrl(line)) pending=nameOf(line);
+        else if(!isUrl(line)) pending=nm(line);
         continue;
       }
-      if(sec && sec!=='n'){
+      if(sec&&sec!=='n'){
         if(isUrl(line)){ DB.w[sec].push({n:pending||'Sans nom',u:line.trim()}); pending=null; }
-        else pending=nameOf(line);
+        else pending=nm(line);
       }
     }
   }
 
   function load(){
-    status('wait','Chargement');
     var urls=['lien_flux.txt','./lien_flux.txt','https://raw.githubusercontent.com/testbricolage8-design/WEBRADIO/main/lien_flux.txt'];
     var i=0;
     function next(){
-      if(i>=urls.length){
-        status('off','Erreur');
-        list.innerHTML='<div class="empty">lien_flux.txt introuvable</div>';
-        return;
-      }
+      if(i>=urls.length){ list.innerHTML='<div class="empty">lien_flux.txt introuvable</div>'; return; }
       var x=new XMLHttpRequest();
       x.open('GET',urls[i++],true);
       x.timeout=15000;
@@ -345,7 +276,6 @@ body{font-family:-apple-system,Helvetica,Arial,sans-serif;background:#0a0a0a;col
           parse(x.responseText);
           brand=brands[0]||null;
           drawChips();
-          status('','Prêt');
           draw();
         } else next();
       };
